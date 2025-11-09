@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Dimensional Arrays - C Programming</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>MULTI-DIMENSIONAL ARRAYS</h1>
+  </header>
+
+  <main>
+    <section>
+        <h1><center>Practice Questions</center></h1>
+      <h2><center>Click on questions to see code and output</center></h2>
+
+
+      <!-- Q1 -->
+      <details>
+        <summary>1. Enter four numbers from user and print them as a matrix.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main(){
+    int a[2][2];
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+        printf("Enter the number : ");
+        scanf("%d",&a[i][j]);}
+    }
+
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+            printf("%d ",a[i][j]);
+        }
+        printf("\n");
+    }
+
+
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter 4 numbers: 1 2 3 4
+Matrix:
+1 2
+3 4
+        </pre></details>
+      </details>
+
+      <!-- Q2 -->
+      <details>
+        <summary>2. Enter a matrix and find its transpose.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a[10][10], transpose[10][10];
+    int r, c;
+
+    printf("Enter number of rows : ");
+    scanf("%d", &r);
+    printf("Enter the number of colunns : ");
+    scanf("%d",&c);
+
+    printf("Enter elements of matrix :\n");
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            transpose[j][i] = a[i][j];
+        }
+    }
+
+    printf("\nOriginal Matrix :\n");
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            printf("%d ", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nTranspose matrix :\n");
+    for (int i = 0; i < c; i++) {
+        for (int j = 0; j < r; j++) {
+            printf("%d ", transpose[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
+
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Input:
+1 2 3
+4 5 6
+7 8 9
+
+Transpose:
+1 4 7
+2 5 8
+3 6 9
+        </pre></details>
+      </details>
+
+      <!-- Q3 -->
+      <details>
+        <summary>3. Enter two matrices and add them.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main(){
+    int mat1[2][2],mat2[2][2];
+
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+        printf("Enter the number in MATRICE  1 : ");
+        scanf("%d",&mat1[i][j]);}
+    }
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+        printf("Enter the number in MATRICE  2 : ");
+        scanf("%d",&mat2[i][j]);}
+    }
+
+
+    // adding the matrices
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+            mat1[i][j]+=mat2[i][j];}
+
+    }
+
+    printf("\nSUM of two matrices :\n");
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+            printf("%d ",mat1[i][j]);
+        }
+        printf("\n");
+    }
+
+
+
+
+    return 0;
+    }
+        </pre>
+        <details><summary>Show Output</summary><pre>
+First:
+1 2
+3 4
+Second:
+5 6
+7 8
+Sum:
+6 8
+10 12
+        </pre></details>
+      </details>
+
+      <!-- Q4 -->
+      <details>
+        <summary>4. Enter two matrices and subtract them.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main(){
+    int mat1[2][2],mat2[2][2];
+
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+        printf("Enter the number in MATRICE  1 : ");
+        scanf("%d",&mat1[i][j]);}
+    }
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+        printf("Enter the number in MATRICE  2 : ");
+        scanf("%d",&mat2[i][j]);}
+    }
+
+
+    // subtracting  the matrices
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+            mat1[i][j]-=mat2[i][j];}
+
+    }
+
+    printf("\nDIFFERERNCE  of two matrices :\n");
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+            printf("%d ",mat1[i][j]);
+        }
+        printf("\n");
+    }
+
+
+
+
+    return 0;
+    }
+        </pre>
+        <details><summary>Show Output</summary><pre>
+First:
+4 5
+6 7
+Second:
+1 2
+3 4
+Difference:
+3 3
+3 3
+        </pre></details>
+      </details>
+
+      <!-- Q5 -->
+      <details>
+        <summary>5. Enter two matrices and multiply them.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main(){
+    int mat1[2][2],mat2[2][2],result[2][2]={0};
+
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+        printf("Enter the number in MATRICE  1 : ");
+        scanf("%d",&mat1[i][j]);}
+    }
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+
+        printf("Enter the number in MATRICE  2 : ");
+        scanf("%d",&mat2[i][j]);}
+    }
+
+
+    // multiplting
+
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2; j++) {
+            for (int k = 0; k < 2; k++) {
+                result[i][j] += mat1[i][k] * mat2[k][j];
+            }
+        }
+    }
+
+    printf("\nMatrice multiplication   of two matrices :\n");
+    for (int i=0; i<2 ;i++){
+        for (int j=0 ; j<2 ; j++){
+            printf("%d ",result[i][j]);
+        }
+        printf("\n");
+    }
+
+
+
+
+    return 0;
+    }
+        </pre>
+        <details><summary>Show Output</summary><pre>
+First:
+1 2
+3 4
+Second:
+5 6
+7 8
+Product:
+19 22
+43 50
+        </pre></details>
+      </details>
+
+    </section>
+  </main>
+
+
+
+</body>
+</html>

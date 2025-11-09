@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Input Output - C Programming</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>BASIC INPUT OUTPUT</h1>
+  </header>
+
+  <main>
+    <section>
+       <h1><center>Practice Questions</center></h1>
+      <h2><center>Click on questions to see code and output</center></h2>
+
+      <!-- Q1 -->
+      <details>
+        <summary>1. Write a program to print the message: Today I made my first C Program.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    printf("Today I made my first C Program.");
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>Today I made my first C Program.</pre>
+        </details>
+      </details>
+
+      <!-- Q2 -->
+      <details>
+        <summary>2. Write a program to read a character from the keyboard and display it on the screen.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+int main() {
+    char ch;
+    printf("Enter a character: ");
+    scanf("%c", &ch);
+    printf("You entered: %c", ch);
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>Enter a character: A
+You entered: A</pre>
+        </details>
+      </details>
+
+      <!-- Q3 -->
+      <details>
+        <summary>3. Write a program to read only 4 characters from the keyboard and display it on the screen in a separate line.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;n
+int main() {
+    char str[5];
+    printf("Enter 4 characters: ");
+    scanf("%4s", str);
+    printf("\nYou entered: %s", str);
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>Enter 4 characters: CPro
+You entered: CPro</pre>
+        </details>
+      </details>
+
+      <!-- Q4 -->
+      <details>
+        <summary>4. Write a program to print your name at center of the first line.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;string.h&gt;
+int main() {
+    printf("\t\t\tpiyush");
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>           piyush</pre>
+        </details>
+      </details>
+
+      <!-- Q5 -->
+      <details>
+        <summary>5. Write a program to store single quote and print that variable to show single quote on output screen.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char a= '\'';
+    printf("Single quote: %c", a);
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>Single quote: '</pre>
+        </details>
+      </details>
+
+      <!-- Q6 -->
+      <details>
+        <summary>6. Write a program for printing your name on output screen but your name should blink 5 times.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;dos.h&gt;
+#include &lt;conio.h&gt;
+void main() {
+    char name[50];
+    printf("Enter the Name : ");
+    gets(name);
+    for (int i=0 ; i<5 ; i++){
+    printf("%s",name);
+    clrscr();
+    delay(1000);}
+
+}
+
+
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>(Name blinks 5 times)</pre>
+        </details>
+      </details>
+
+      <!-- Q7 -->
+      <details>
+        <summary>7. Write a program to print your name at center of the first line.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    printf("\t\t\tpiyush");
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>           piyush</pre>
+        </details>
+      </details>
+
+      <!-- Q8 -->
+      <details>
+        <summary>8. Write the program to display this output.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+#include &lt;dos.h&gt;
+int main() {
+    clrscr();
+    printf("hello, welcome to c");
+    delay(5000);
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>hello, welcome to c</pre>
+        </details>
+      </details>
+
+      <!-- Q9 -->
+      <details>
+        <summary>9. Write a program to print your name at the center of the page.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    printf("\n\n\n\n\t\t\tYour Name");
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>
+           
+           
+           
+           Your Name
+          </pre>
+        </details>
+      </details>
+
+      <!-- Q10 -->
+      <details>
+        <summary>10. Write a program to store single quote and print that variable to show single quote on output screen.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char a = '\'';
+    printf("The single Quote %c", a);
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>The Single Quote</pre>
+        </details>
+      </details>
+
+      <!-- Q11 -->
+      <details>
+        <summary>11. Write a program for printing your name on output screen but your name should blink 5 times.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;dos.h&gt;
+#include &lt;conio.h&gt;
+void main() {
+    char name[50];
+    printf("Enter the Name : ");
+    gets(name);
+    for (int i=0 ; i<5 ; i++){
+    printf("%s",name);
+    clrscr();
+    delay(1000);}
+
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>(Name blinks 5 times)</pre>
+        </details>
+      </details>
+
+      <!-- Q12 -->
+      <details>
+        <summary>12. Enter password display like ******.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+int main(){
+    int size=7;
+    char pass[size];
+    
+    printf("Enter the password : ");
+    for (int i=0; i<size-1 ; i++){
+    pass[i]=getch();
+    printf("*");
+    }
+
+    pass[6]=0;
+
+    printf("\nYour Password is : %s",pass);
+
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>Enter Password: ******
+Password entered.</pre>
+        </details>
+      </details>
+
+      <!-- Q13 -->
+      <details>
+        <summary>13. Enter two characters from user and print ASCII values.</summary>
+        
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+int main() {
+    char a, b;
+    printf("Enter two characters: ");
+    scanf("%c %c", &a, &b);
+    printf("ASCII of %c = %d\nASCII of %c = %d", a, a, b, b);
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>Enter two characters: A B
+ASCII of A = 65
+ASCII of B = 66</pre>
+        </details>
+      </details>
+
+      <!-- Q14 -->
+      <details>
+        <summary>14. Print all ASCII characters 0 to 127.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main(){
+    int a = 128;
+    for (int i=0 ; i<a ; i++)
+    printf("Char number %d : The ASCII value of %c is %d\n",i+1,i,i);
+    return 0;
+}
+        </pre>
+        <details>
+          <summary>Show Output</summary>
+          <pre>0 = 
+1 = ☺
+...
+127 = ⌂</pre>
+        </details>
+      </details>
+
+    </section>
+  </main>
+</body>
+</html>

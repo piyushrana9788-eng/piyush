@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operators in C</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>OPERATORS IN C</h1>
+  </header>
+
+  <main>
+    <section>
+       <h1><center>Practice Questions</center></h1>
+      <h2><center>Click on questions to see code and output</center></h2>
+
+
+      <!-- Q1 -->
+      <details>
+        <summary>1. Write a program to show an example of pre-increment.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a = 5;
+    printf("Before increment: %d\n", a);
+    printf("After pre-increment: %d\n", ++a);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Before increment: 5
+After pre-increment: 6
+        </pre></details>
+      </details>
+
+      <!-- Q2 -->
+      <details>
+        <summary>2. Write a program to show an example of post-increment.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a = 5;
+    printf("Before increment: %d\n", a);
+    printf("Using post-increment: %d\n", a++);
+    printf("After increment: %d\n", a);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Before increment: 5
+Using post-increment: 5
+After increment: 6
+        </pre></details>
+      </details>
+
+      <!-- Q3 -->
+      <details>
+        <summary>3. Write a program to show an example of pre-decrement.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a = 5;
+    printf("Before decrement: %d\n", a);
+    printf("After pre-decrement: %d\n", --a);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Before decrement: 5
+After pre-decrement: 4
+        </pre></details>
+      </details>
+
+      <!-- Q4 -->
+      <details>
+        <summary>4. Write a program to show an example of post-decrement.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a = 5;
+    printf("Before decrement: %d\n", a);
+    printf("Using post-decrement: %d\n", a--);
+    printf("After decrement: %d\n", a);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Before decrement: 5
+Using post-decrement: 5
+After decrement: 4
+        </pre></details>
+      </details>
+
+      <!-- Q5 -->
+      <details>
+        <summary>5. Perform basic arithmetic operations (add, subtract, multiply, divide, modulo).</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+    printf("Addition = %d\n", a + b);
+    printf("Subtraction = %d\n", a - b);
+    printf("Multiplication = %d\n", a * b);
+    printf("Division = %d\n", a / b);
+    printf("Remainder = %d\n", a % b);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter two numbers: 10 3
+Addition = 13
+Subtraction = 7
+Multiplication = 30
+Division = 3
+Remainder = 1
+        </pre></details>
+      </details>
+
+      <!-- Q6 -->
+      <details>
+        <summary>6. Enter a number and print its last digit.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int num;
+    printf("Enter any number: ");
+    scanf("%d", &num);
+    printf("Last digit = %d\n", num % 10);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter any number: 456
+Last digit = 6
+        </pre></details>
+      </details>
+
+      <!-- Q7 -->
+      <details>
+        <summary>7. Enter a decimal number and print the right-hand side of the decimal point.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    float num;
+    printf("Enter a decimal number: ");
+    scanf("%f", &num);
+    int integerPart = (int)num;
+    float decimalPart = num - integerPart;
+    printf("Decimal part = %.2f\n", decimalPart);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter a decimal number: 45.67
+Decimal part = 0.67
+        </pre></details>
+      </details>
+
+      <!-- Q8 -->
+      <details>
+        <summary>8. Enter a number and find its cube.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    printf("Cube = %d\n", n * n * n);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter a number: 3
+Cube = 27
+        </pre></details>
+      </details>
+
+      <!-- Q9 -->
+      <details>
+        <summary>9. Enter a float number and round it off.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+int main() {
+    float num;
+    printf("Enter a number: ");
+    scanf("%f", &num);
+    printf("Rounded value = %.0f\n", round(num));
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter a number: 4.6
+Rounded value = 5
+        </pre></details>
+      </details>
+
+      <!-- Q10 -->
+      <details>
+        <summary>10. Convert a lowercase character to uppercase.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char ch;
+    printf("Enter lowercase letter: ");
+    scanf(" %c", &ch);
+    printf("Uppercase: %c\n", ch - 32);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter lowercase letter: a
+Uppercase: A
+        </pre></details>
+      </details>
+
+      <!-- Q11 -->
+      <details>
+        <summary>11. Enter marks of students and calculate the average.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main(){
+
+    float marks[5],sum=0;
+    for (int i =0 ; i<5 ; i++){
+        printf("Enter the marks of subject number %d : ",i+1);
+        scanf("%f",&marks[i]);
+        sum+=marks[i];
+    }
+    printf("The average of marks is : %.2f",sum/5);
+
+
+return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter number of students: 3
+Enter marks of student 1: 80
+Enter marks of student 2: 90
+Enter marks of student 3: 85
+Average marks = 85.00
+        </pre></details>
+      </details>
+
+      <!-- Q12 -->
+      <details>
+        <summary>12. Calculate simple interest = (P × R × T) / 100.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    float p, r, t, si;
+    printf("Enter principal, rate, and time: ");
+    scanf("%f %f %f", &p, &r, &t);
+    si = (p * r * t) / 100;
+    printf("Simple Interest = %.2f\n", si);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>
+Enter principal, rate, and time: 1000 5 2
+Simple Interest = 100.00
+        </pre></details>
+      </details>
+
+    </section>
+  </main>
+
+
+</body>
+</html>

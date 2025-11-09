@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Structures in C</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Structures in C</h1>
+  </header>
+<main>
+  <section>
+      <h1><center>Practice Questions</center></h1>
+      <h2><center>Click on questions to see code and output</center></h2>
+       <!-- Q1 -->
+      <details>
+            <summary>Create structure of employee which there is emp.ID, name, designation of 50 employees from user, print details in tabular form..</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+struct Employee {
+    int id;
+    char name[50];
+    char designation[50];
+};
+
+int main() {
+    struct Employee emp[50];
+    int n, i;
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for(i=0; i&lt;n; i++) {
+        printf("\nEnter Employee %d ID: ", i+1);
+        scanf("%d", &emp[i].id);
+        printf("Enter Name: ");
+        scanf("%s", emp[i].name);
+        printf("Enter Designation: ");
+        scanf("%s", emp[i].designation);
+    }
+
+    printf("\n%-10s %-20s %-20s\n", "ID", "Name", "Designation");
+    for(i=0; i&lt;n; i++) {
+        printf("%-10d %-20s %-20s\n", emp[i].id, emp[i].name, emp[i].designation);
+    }
+    return 0;
+}
+</pre>
+<details>
+       <summary>Show Output</summary>
+<pre>
+Enter number of employees: 3
+
+Enter Employee 1 ID: 101
+Enter Name: Raj
+Enter Designation: Manager
+
+Enter Employee 2 ID: 102
+Enter Name: Riya
+Enter Designation: Developer
+
+Enter Employee 3 ID: 103
+Enter Name: Karan
+Enter Designation: Tester
+
+ID         Name                 Designation
+101        Raj                  Manager
+102        Riya                 Developer
+103        Karan                Tester
+</pre>
+    </deatils>
+  </details>
+
+  <!-- Question 2 -->
+         <details>
+            <summary>Create structure of employee which there is emp.ID, name, designation of 50 employees from user and print only name of the employee..</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+struct Employee {
+    int id;
+    char name[50];
+    char designation[50];
+};
+
+int main() {
+    struct Employee emp[50];
+    int n, i;
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for(i=0; i&lt;n; i++) {
+        printf("\nEnter Employee %d ID: ", i+1);
+        scanf("%d", &emp[i].id);
+        printf("Enter Name: ");
+        scanf("%s", emp[i].name);
+        printf("Enter Designation: ");
+        scanf("%s", emp[i].designation);
+    }
+
+    printf("\nEmployee Names:\n");
+    for(i=0; i&lt;n; i++) {
+        printf("%s\n", emp[i].name);
+    }
+    return 0;
+}
+</pre>
+
+      <details>
+          <summary>Show Output</summary>
+<pre>
+Enter number of employees: 3
+Enter Employee 1 ID: 101
+Enter Name: Raj
+Enter Designation: Manager
+Enter Employee 2 ID: 102
+Enter Name: Riya
+Enter Designation: Developer
+Enter Employee 3 ID: 103
+Enter Name: Karan
+Enter Designation: Tester
+
+Employee Names:
+Raj
+Riya
+Karan
+</pre>
+   </details>
+   </details>
+
+  <!-- Question 3 -->
+   <details>
+
+        <summary>Create structure of employee which there is emp.ID, name, designation of 50 employees from user and print name character with emp.ID in tabular form.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+struct Employee {
+    int id;
+    char name[50];
+    char designation[50];
+};
+
+int main() {
+    struct Employee emp[50];
+    int n, i;
+    printf("Enter number of employees: ");
+    scanf("%d", &n);
+    for(i=0; i&lt;n; i++) {
+        printf("\nEnter Employee %d ID: ", i+1);
+        scanf("%d", &emp[i].id);
+        printf("Enter Name: ");
+        scanf("%s", emp[i].name);
+        printf("Enter Designation: ");
+        scanf("%s", emp[i].designation);
+    }
+
+    printf("\n%-10s %-20s\n", "ID", "Name");
+    for(i=0; i&lt;n; i++) {
+        printf("%-10d %-20s\n", emp[i].id, emp[i].name);
+    }
+    return 0;
+}
+</pre>
+    
+
+     <details>
+          <summary>Show Output</summary>
+<pre>
+Enter number of employees: 2
+Enter Employee 1 ID: 11
+Enter Name: Aman
+Enter Designation: Clerk
+Enter Employee 2 ID: 12
+Enter Name: Ritu
+Enter Designation: HR
+
+ID         Name
+11         Aman
+12         Ritu
+</pre>
+    </details>
+    </details>
+
+  <!-- Question 4 -->
+  
+        <details>
+        <summary>Enter student details like roll name, fee, DOB and print all the detail by ascending order of roll number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+struct Student {
+    int roll;
+    char name[50];
+    float fee;
+    char dob[20];
+};
+
+int main() {
+    struct Student s[50], temp;
+    int n, i, j;
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    for(i=0; i&lt;n; i++) {
+        printf("\nEnter Roll No: ");
+        scanf("%d", &s[i].roll);
+        printf("Enter Name: ");
+        scanf("%s", s[i].name);
+        printf("Enter Fee: ");
+        scanf("%f", &s[i].fee);
+        printf("Enter DOB: ");
+        scanf("%s", s[i].dob);
+    }
+
+    for(i=0; i&lt;n-1; i++) {
+        for(j=i+1; j&lt;n; j++) {
+            if(s[i].roll &gt; s[j].roll) {
+                temp = s[i];
+                s[i] = s[j];
+                s[j] = temp;
+            }
+        }
+    }
+
+    printf("\n%-10s %-15s %-10s %-15s\n", "Roll", "Name", "Fee", "DOB");
+    for(i=0; i&lt;n; i++) {
+        printf("%-10d %-15s %-10.2f %-15s\n", s[i].roll, s[i].name, s[i].fee, s[i].dob);
+    }
+    return 0;
+}
+</pre>
+
+
+   <details>
+          <summary>Show Output</summary>
+<pre>
+Enter number of students: 3
+
+Enter Roll No: 12
+Enter Name: Raj
+Enter Fee: 5000
+Enter DOB: 12-05-2004
+
+Enter Roll No: 10
+Enter Name: Riya
+Enter Fee: 6000
+Enter DOB: 15-04-2004
+
+Enter Roll No: 11
+Enter Name: Karan
+Enter Fee: 4500
+Enter DOB: 10-03-2004
+
+Roll       Name            Fee        DOB
+10         Riya            6000.00    15-04-2004
+11         Karan           4500.00    10-03-2004
+12         Raj             5000.00    12-05-2004
+</pre>
+    </details>
+    </details>
+<section>
+    </main>
+    </body>
+</html>
+    

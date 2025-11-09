@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iterative Control Structure (Loops) - C Programming</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>ITERATIVE CONTROL STRUCTURE (LOOPS)</h1>
+  </header>
+
+  <main>
+    <section>
+        <h1><center>Practice Questions</center></h1>
+      <h2><center>Click on questions to see code and output</center></h2>
+
+
+      <!-- Q1 -->
+      <details>
+        <summary>1. Enter a number from the user and find out the binary of that number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n, bin[32], i = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    while(n &gt; 0) {
+        bin[i] = n % 2;
+        n /= 2;
+        i++;
+    }
+    printf("Binary: ");
+    for(int j = i-1; j &gt;= 0; j--)
+        printf("%d", bin[j]);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter a number: 5
+Binary: 101</pre></details>
+      </details>
+
+      <!-- Q2 -->
+      <details>
+        <summary>2. Check if number is divisible by any prime number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n, i;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for(i = 2; i &lt;= n/2; i++) {
+        if(n % i == 0) {
+            printf("Divisible by %d\n", i);
+        }
+    }
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter a number: 30
+Divisible by 2
+Divisible by 3
+Divisible by 5</pre></details>
+      </details>
+
+      <!-- Q3 -->
+      <details>
+        <summary>3. Check whether number is prime or not.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n, i, flag = 0;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+    for(i = 2; i &lt;= n/2; i++) {
+        if(n % i == 0) {
+            flag = 1;
+            break;
+        }
+    }
+    if(flag == 0)
+        printf("Prime");
+    else
+        printf("Not Prime");
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter a number: 7
+Prime</pre></details>
+      </details>
+
+      <!-- Q4 -->
+      <details>
+        <summary>4. Print all digits of number on separate lines.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    while(n &gt; 0) {
+        printf("%d\n", n % 10);
+        n /= 10;
+    }
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 123
+3
+2
+1</pre></details>
+      </details>
+
+      <!-- Q5 -->
+      <details>
+        <summary>5. Print your name 1 lakh times.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    for(int i = 1; i &lt;= 100000; i++)
+        printf("YourName\n");
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>YourName
+YourName
+...
+(100000 times)
+</pre></details>
+      </details>
+
+      <!-- Q6 -->
+      <details>
+        <summary>6. Print series from 1 to 1 lakh.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    for(int i = 1; i &lt;= 100000; i++)
+        printf("%d ", i);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>1 2 3 ... 100000</pre></details>
+      </details>
+
+      <!-- Q7 -->
+      <details>
+        <summary>7. Print series from 1 to user entered number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    for(int i = 1; i &lt;= n; i++)
+        printf("%d ", i);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 10
+1 2 3 4 5 6 7 8 9 10</pre></details>
+      </details>
+
+      <!-- Q8 -->
+      <details>
+        <summary>8. Print user entered number 100 times.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    for(int i = 1; i &lt;= 100; i++)
+        printf("%d\n", n);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 7
+7
+7
+...(100 times)
+</pre></details>
+      </details>
+
+      <!-- Q9 -->
+      <details>
+        <summary>9. Print all odd numbers between 1 to 100.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    for(int i = 1; i &lt;= 100; i += 2)
+        printf("%d ", i);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>1 3 5 7 ... 99</pre></details>
+      </details>
+
+      <!-- Q10 -->
+      <details>
+        <summary>10. Print table of 4 till 20.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    for(int i = 1; i &lt;= 20; i++)
+        printf("4 * %d = %d\n", i, 4*i);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>4 * 1 = 4
+...
+4 * 20 = 80</pre></details>
+      </details>
+
+      <!-- Q11 -->
+      <details>
+        <summary>11. Reverse the entered number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n, rev = 0;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    while(n &gt; 0) {
+        rev = rev * 10 + n % 10;
+        n /= 10;
+    }
+    printf("Reversed = %d", rev);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 1234
+Reversed = 4321</pre></details>
+      </details>
+
+      <!-- Q12 -->
+      <details>
+        <summary>12. Menu-driven calculator (Add, Subtract, Multiply, Divide, Modulo).</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char ch;
+    int a,b;
+    while(1) {
+        printf("Enter choice (1:Add 2:Sub 3:Mul 4:Div 5:Mod Q:Quit): ");
+        scanf(" %c", &ch);
+        if(ch == 'Q' || ch == 'q')
+            break;
+        printf("Enter two numbers: ");
+        scanf("%d%d", &a, &b);
+        switch(ch) {
+            case '1': printf("Sum = %d\n", a+b); break;
+            case '2': printf("Sub = %d\n", a-b); break;
+            case '3': printf("Mul = %d\n", a*b); break;
+            case '4': if(b!=0) printf("Div = %d\n", a/b); else printf("Error\n"); break;
+            case '5': printf("Mod = %d\n", a%b); break;
+            default: printf("Invalid\n");
+        }
+    }
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter choice: 1
+Enter two numbers: 5 3
+Sum = 8</pre></details>
+      </details>
+
+      <!-- Q13 -->
+      <details>
+        <summary>13. Check if number is palindrome.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n, temp, rev=0;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    temp = n;
+    while(temp &gt; 0) {
+        rev = rev*10 + temp%10;
+        temp /= 10;
+    }
+    if(rev == n)
+        printf("Palindrome");
+    else
+        printf("Not Palindrome");
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 121
+Palindrome</pre></details>
+      </details>
+
+      <!-- Q14 -->
+      <details>
+        <summary>14. Find power of number (base^power).</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int base, power, result=1;
+    printf("Enter base and power: ");
+    scanf("%d%d", &base, &power);
+    for(int i = 1; i &lt;= power; i++)
+        result *= base;
+    printf("Result = %d", result);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter base and power: 2 5
+Result = 32</pre></details>
+      </details>
+
+      <!-- Q15 -->
+      <details>
+        <summary>15. Print first digit of number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    while(n &gt;= 10)
+        n /= 10;
+    printf("First digit = %d", n);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 2345
+First digit = 2</pre></details>
+      </details>
+
+      <!-- Q16 -->
+      <details>
+        <summary>16. Print total sum from 0 to given number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n, sum=0;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    for(int i=0; i&lt;=n; i++)
+        sum+=i;
+    printf("Total = %d", sum);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 10
+Total = 55</pre></details>
+      </details>
+
+      <!-- Q17 -->
+      <details>
+        <summary>17. Find factorial of number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n, f=1;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    for(int i=1; i&lt;=n; i++)
+        f*=i;
+    printf("Factorial = %d", f);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 5
+Factorial = 120</pre></details>
+      </details>
+
+      <!-- Q18 -->
+      <details>
+        <summary>18. Print range between two numbers.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a,b;
+    printf("Enter range (start end): ");
+    scanf("%d%d", &a, &b);
+    for(int i=a; i&lt;=b; i++)
+        printf("%d ", i);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter range: 5 10
+5 6 7 8 9 10</pre></details>
+      </details>
+
+      <!-- Q19 -->
+      <details>
+        <summary>19. Enter password (max 20 chars) - press Enter to exit.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char pass[21];
+    printf("Enter password (max 20 chars): ");
+    gets(pass);
+    printf("Password entered: %s", pass);
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter password: mypassword
+Password entered: mypassword</pre></details>
+      </details>
+
+      <!-- Q20 -->
+      <details>
+        <summary>20. Print 1 to 100 with 1 second delay.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+int main() {
+    for(int i=1; i&lt;=100; i++) {
+        printf("%d\n", i);
+        sleep(1);
+    }
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>1
+2
+3
+...(till 100 with delay)</pre></details>
+      </details>
+
+      <!-- Q21 -->
+      <details>
+        <summary>21. Print Fibonacci series till 100.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int a=0,b=1,c;
+    printf("%d %d ", a,b);
+    while(1) {
+        c=a+b;
+        if(c&gt;100) break;
+        printf("%d ", c);
+        a=b; b=c;
+    }
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>0 1 1 2 3 5 8 13 21 34 55 89</pre></details>
+      </details>
+
+      <!-- Q22 -->
+      <details>
+        <summary>22. Enter a character from user and check it’s alphabet.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    char ch;
+    printf("Enter a character: ");
+    scanf("%c", &ch);
+    if((ch&gt;='a' &amp;&amp; ch&lt;='z') || (ch&gt;='A' &amp;&amp; ch&lt;='Z'))
+        printf("Alphabet");
+    else
+        printf("Not Alphabet");
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter a character: B
+Alphabet</pre></details>
+      </details>
+
+      <!-- Q23 -->
+      <details>
+        <summary>23. Check number is palindrome or not (again).</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n, temp, rev=0;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    temp=n;
+    while(temp&gt;0) {
+        rev=rev*10+temp%10;
+        temp/=10;
+    }
+    if(rev==n)
+        printf("Palindrome");
+    else
+        printf("Not Palindrome");
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 1221
+Palindrome</pre></details>
+      </details>
+
+      <!-- Q24 -->
+      <details>
+        <summary>24. Check if number is Armstrong number.</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n,temp,r,sum=0;
+    printf("Enter number: ");
+    scanf("%d",&n);
+    temp=n;
+    while(temp&gt;0) {
+        r=temp%10;
+        sum+=r*r*r;
+        temp/=10;
+    }
+    if(sum==n)
+        printf("Armstrong");
+    else
+        printf("Not Armstrong");
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 153
+Armstrong</pre></details>
+      </details>
+
+      <!-- Q25 -->
+      <details>
+        <summary>25. Check if number is Armstrong number (again, same logic).</summary>
+        <pre>
+#include &lt;stdio.h&gt;
+int main() {
+    int n,temp,r,sum=0;
+    printf("Enter number: ");
+    scanf("%d",&n);
+    temp=n;
+    while(temp&gt;0) {
+        r=temp%10;
+        sum+=r*r*r;
+        temp/=10;
+    }
+    if(sum==n)
+        printf("Armstrong");
+    else
+        printf("Not Armstrong");
+    return 0;
+}
+        </pre>
+        <details><summary>Show Output</summary><pre>Enter number: 370
+Armstrong</pre></details>
+      </details>
+
+    </section>
+  </main>
+</body>
+</html>
